@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Check-In</title>
+</head>
+<body>
+  <div id="setupBanner" class="setup-banner hidden">
+    <strong>Database not configured.</strong>
+    Copy <code>.env.example</code> to <code>.env</code>, add your Supabase credentials, then run
+    <code>supabase/schema.sql</code> in the Supabase SQL editor.
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow">Event Check-In System</p>
+          <h1 id="eventTitle">My Event</h1>
+        </div>
+        <button type="button" id="settingsBtn" class="btn btn-ghost">Settings</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+        <div class="stat-card stat-checked">
+          <span class="stat-label">Checked In</span>
+          <span class="stat-value" id="statCheckedIn">0</span>
+        </div>
+        <div class="stat-card stat-remaining">
+          <span class="stat-label">Remaining</span>
+          <span class="stat-value" id="statRemaining">0</span>
+        </div>
+        <div class="stat-card stat-rate">
+          <span class="stat-label">Rate</span>
+          <span class="stat-value" id="statRate">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel search-panel">
+        <label for="searchInput" class="field-label">Find attendee</label>
+        <div class="search-row">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by name, email, or ticket code..."
+            autocomplete="off"
+            autofocus
+          >
+          <button type="button" id="clearSearchBtn" class="btn btn-ghost">Clear</button>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+          <button type="button" class="filter-btn" data-filter="checked-in">Checked In</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Attendees</h2>
+          <span id="resultCount" class="result-count">0 results</span>
+        </div>
+        <ul id="attendeeList" class="attendee-list"></ul>
+        <p id="emptyState" class="empty-state hidden">No attendees match your search.</p>
+      </section>
+    </main>
+
+    <aside id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-backdrop" id="settingsBackdrop"></div>
+      <div class="settings-drawer">
+        <div class="settings-header">
+          <h2>Settings</h2>
+          <button type="button" id="closeSettingsBtn" class="btn btn-ghost">Close</button>
+        </div>
+
+        <div class="settings-section">
+          <label for="eventNameInput" class="field-label">Event name</label>
+          <input type="text" id="eventNameInput" placeholder="Summer Meetup 2026">
+          <button type="button" id="saveEventNameBtn" class="btn btn-primary">Save Event Name</button>
+        </div>
+
+        <div class="settings-section">
+          <h3>Add Attendee</h3>
+          <label for="addNameInput" class="field-label">Name</label>
+          <input type="text" id="addNameInput" placeholder="Jane Doe">
+          <label for="addEmailInput" class="field-label">Email</label>
+          <input type="email" id="addEmailInput" placeholder="jane@example.com">
+          <label for="addTicketInput" class="field-label">Ticket code</label>
+          <input type="text" id="addTicketInput" placeholder="EVT-009">
+          <button type="button" id="addAttendeeBtn" class="btn btn-primary">Add Attendee</button>
+        </div>
+
+        <div class="settings-section">
+          <h3>Import / Export</h3>
+          <p class="help-text">CSV format: name, email, ticket</p>
+          <label for="csvImportInput" class="btn btn-secondary file-btn">
+            Import CSV
+            <input type="file" id="csvImportInput" accept=".csv,text/csv" hidden>
+          </label>
+          <button type="button" id="loadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+          <button type="button" id="exportCheckedInBtn" class="btn btn-secondary">Export Checked-In CSV</button>
+          <button type="button" id="exportAllBtn" class="btn btn-secondary">Export All CSV</button>
+        </div>
+
+        <div class="settings-section danger-zone">
+          <h3>Reset</h3>
+          <button type="button" id="resetCheckinsBtn" class="btn btn-warning">Reset All Check-Ins</button>
+          <button type="button" id="clearAllBtn" class="btn btn-danger">Clear All Attendees</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

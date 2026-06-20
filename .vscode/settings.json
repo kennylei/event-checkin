@@ -1,0 +1,8 @@
+{
+  "recommendations": {
+    "unwantedRecommendations": []
+  },
+  "settings": {
+    "liveServer.settings.port": 3000
+  }
+}

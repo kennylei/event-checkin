@@ -1,0 +1,17 @@
+{
+  "name": "event-checkin",
+  "version": "2.0.0",
+  "description": "Event attendee check-in system with Supabase PostgreSQL",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.8"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

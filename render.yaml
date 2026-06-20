@@ -1,0 +1,4 @@
+# Optional: deploy on Render as a Static Site
+# Dashboard → New → Static Site → connect repo
+# Build command: npm install && npm run build
+# Publish directory: dist
